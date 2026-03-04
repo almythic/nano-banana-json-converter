@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍌 Nano Banana · JSON Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Syne:wght@400;600;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- HEADER -->
+    <header>
+      <div class="logo">
+        <span class="logo-icon">🍌</span>
+        <span class="logo-name">Nano <em>Banana</em></span>
+      </div>
+      <span class="tagline">// plain english → structured json prompt — no api required</span>
+      <div class="schema-wrap">
+        <span class="schema-lbl">schema</span>
+        <select id="schema-select">
+          <option value="B">B — Full Production</option>
+          <option value="A">A — Photographer</option>
+          <option value="C">C — Minimal</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+      <!-- LEFT PANEL -->
+      <div class="panel panel-left">
+        <div class="panel-top">
+          <span class="panel-label">// description</span>
+        </div>
+
+        <div class="input-area">
+          <textarea
+            id="prompt"
+            placeholder="Describe your image...&#10;&#10;e.g. a young woman with curtain bangs sitting alone at a rain-soaked tokyo street, late night, neon reflections, cinematic mood, 35mm film"
+          ></textarea>
+        </div>
+
+        <div class="chips">
+          <span class="chip-lbl">try →</span>
+          <span class="chip">a woman at a coffee shop, warm morning vibes</span>
+          <span class="chip">cyberpunk samurai in neon rain, midnight</span>
+          <span class="chip">luxury perfume bottle on white marble, product shot</span>
+          <span class="chip">old fisherman portrait, golden hour, backlit, Fujifilm grain</span>
+          <span class="chip">black and white street photography, overcast, 35mm, gritty</span>
+        </div>
+
+        <div class="detections">
+          <div class="det-title">// detected fields</div>
+          <div class="det-tags" id="det-tags">
+            <span class="tag default">waiting for input</span>
+          </div>
+        </div>
+
+        <div class="btn-area">
+          <button id="convert-btn">
+            <span>⚡</span><span id="btn-label">Convert to JSON</span>
+          </button>
+          <div class="btn-hint">ctrl + enter</div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="panel">
+        <div class="panel-top out-top">
+          <span class="panel-label">// json output</span>
+          <div class="out-actions">
+            <button class="action-btn" id="clear-btn">clear</button>
+            <button class="action-btn" id="copy-btn" disabled>copy json</button>
+          </div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress"></div>
+        </div>
+        <div class="out-body">
+          <div class="placeholder" id="ph">
+            <span class="ph-icon">{ }</span>
+            <span class="ph-text">json prompt appears here</span>
+          </div>
+          <pre id="json-out"></pre>
+        </div>
+      </div>
+
+    </main>
+
+    <div id="status">ready — write a description and hit convert</div>
+
+  </div>
+
+  <script type="module" src="js/ui.js"></script>
+</body>
+</html>
